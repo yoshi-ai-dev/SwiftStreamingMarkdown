@@ -77,7 +77,9 @@ public struct MarkdownRenderConfig: Hashable, Sendable {
     public let headerTextColor: Color
     /// Foreground color applied to body cell text.
     public let regularTextColor: Color
-    /// Background color of the header row.
+    /// Fill behind the entire grid, including the header. Defaults to clear.
+    public let backgroundColor: Color
+    /// Fill drawn on top of the grid background for the header row.
     public let headerBackgroundColor: Color
     /// Color used for table borders and dividers.
     public let borderColor: Color
@@ -85,10 +87,11 @@ public struct MarkdownRenderConfig: Hashable, Sendable {
     public let actionButtonColor: Color
 
     /// Create a table style with the supplied fonts and color palette.
-    public init(textFonts: TextFonts, headerTextColor: Color, regularTextColor: Color, headerBackgroundColor: Color, borderColor: Color, actionButtonColor: Color) {
+    public init(textFonts: TextFonts, headerTextColor: Color, regularTextColor: Color, headerBackgroundColor: Color, borderColor: Color, actionButtonColor: Color, backgroundColor: Color = .clear) {
       self.textFonts = textFonts
       self.headerTextColor = headerTextColor
       self.regularTextColor = regularTextColor
+      self.backgroundColor = backgroundColor
       self.headerBackgroundColor = headerBackgroundColor
       self.borderColor = borderColor
       self.actionButtonColor = actionButtonColor

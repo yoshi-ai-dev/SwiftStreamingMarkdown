@@ -186,6 +186,7 @@ struct TableView: View {
   var scrollView: some View {
     ScrollView([.horizontal]) {
       gridView
+        .background(config.tableStyle.backgroundColor)
         .overlay(
           RoundedRectangle(cornerRadius: 12)
             .inset(by: 0.5)
